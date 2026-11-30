@@ -26,7 +26,7 @@ Commands are bash (git-bash on Windows), run from the root of
 `deepdive-cpq-engine`. `OLD` and `NEW` are org aliases; set them first:
 
 ```bash
-OLD=cpq-dev3 NEW=cpq-dev4
+OLD=cpq-dev4 NEW=cpq-dev5
 F=org-config/main/default/approvalProcesses/Quote.DD_CPQ_Needs_Review.approvalProcess-meta.xml
 ```
 

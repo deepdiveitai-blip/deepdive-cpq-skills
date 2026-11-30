@@ -93,7 +93,7 @@ and what "done" looks like. For this pillar the shapes are at least:
 ### Phase 1 · Platform facts, from the org
 
 Run against `<org>` — the alias of the org you are researching against (ask
-the user, or `sf org list`; our internal dev org is `cpq-dev3`, and was `cpq-dev2` until 2026-11-01).
+the user, or `sf org list`; our internal dev org is `cpq-dev4`, and was `cpq-dev3` until 2026-11-30).
 Check the namespace first — `SELECT NamespacePrefix FROM Organization`:
 
 - `sf sobject describe -s <Object>` for `Asset`, `AssetRelationship`,
