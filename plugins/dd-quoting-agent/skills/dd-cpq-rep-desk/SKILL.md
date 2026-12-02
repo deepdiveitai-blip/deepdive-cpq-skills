@@ -161,6 +161,18 @@ action, comments})` after a yes. A rejection always carries a reason.
   Review), set that first.
 - **Recall:** `dd_cpq_approval_action({quoteId, action: "Recall"})` withdraws
   the rep's own request.
+- **Richer decisions (DD CPQ approval rules only), each after a yes:**
+  - As the approver, on your own item (`itemId`): `ApproveWithConditions` (conditions on
+    quote, account, opportunity or user fields, checked at Accept), `Counter`
+    (`proposedChanges`: the values you would approve), `Partial` (`lineDecisions`
+    for every line), `RequestInfo` (the question in `comments`), `Withdraw` (your
+    own decision, while the round is open).
+  - As the submitter, on the quote: `RespondInfo` (the answer, with the `itemId`
+    asked about), `AcceptCounter` (re-prices to the counter and submits again:
+    show `dd_cpq_approval_counter_preview` first), `DeclineCounter`.
+  - "Why is it asking again?": `dd_cpq_approval_diff` says what changed since
+    the last round and which approvals carried.
+  - Never decide, counter or accept as someone else.
 - Salesforce refuses (not the approver, already decided): report its message
   and never retry another way.
 
