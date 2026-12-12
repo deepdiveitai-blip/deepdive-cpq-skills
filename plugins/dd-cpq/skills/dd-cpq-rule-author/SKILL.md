@@ -55,6 +55,7 @@ do.
 | What customers may change mid-contract      | `lifecycle`     |
 | Fill in a field on a line or on the Quote   | `field`         |
 | The code billing / ERP knows a line by      | `billingCode`   |
+| Call a change by its own name (Downsell)    | `lineAction`    |
 
 If nothing fits, say so and stop. Do not force a request into the nearest
 type.
@@ -104,6 +105,29 @@ never sets a price.
    pricing"). **Ask before activating it**: an Active Field Rule changes
    every matching quote in the org on its next reprice. Find existing ones
    with `dd_cpq_rules_studio({ruleType: "field"})`.
+
+**What a change is called** ("a cut of more than 20 percent is a
+Downsell", "a swap off a legacy plan is a Migration") is a Line Action
+Rule, ruleType `lineAction`. The engine states facts; these rules choose
+the word and what the line does.
+
+1. `dd_cpq_line_action_rules` — the rules in Evaluation Order. The first
+   whose conditions hold labels the line, so the new rule needs an order
+   below the shipped one it refines (Downsell at 55, before Decrease at 60).
+2. The word must be a value of the Line Action picklist:
+   `dd_cpq_rules_studio({ruleType: "lineAction"})`, `actionFieldMeta`,
+   `LineAction__c` options. If the admin's word is not there, tell them to
+   add it in Setup, Object Manager, Quote Line Item, Line Action, and stop.
+3. Build `RuleName__c`, `LineAction__c`, `Behaviour__c` (Add, More, Fewer,
+   Remove, Replace, Same, Renew or Continue: what billing, documents and
+   acceptance do with it), `Priority__c` and the conditions. Facts:
+   `Line.IsOwned`, `Line.IsMarkedForDelete`, `Line.ReplacesLine`,
+   `Line.IsReplaced`, `Line.ProductChanged`, `Line.RatePlanChanged`,
+   `Line.IsContinuation`, `Line.QuantityDelta`, `Line.QuantityChangePct`
+   (−80 for 50 to 10), `Line.BaselineQuantity`, `Line.PriorNetPrice`, plus
+   Quote._, Product._ and the rest.
+4. Save with `Status__c: "Draft"`. **Ask before activating it**: an Active
+   rule relabels every matching line on its next reprice.
 
 **The code a line goes to billing under** ("Care Suite codes are
 CARE-deployment-support-region-plan", "Gov cloud bills as CARE-GOV-ONPREM",
@@ -164,7 +188,7 @@ Target__c?, Conditions__c?}]}`. Blank billing = any billing; blank target =
      create one with `dd_cpq_rule_set_save` (it starts as Draft). Never put
      a new rule in an Active set — it would price quotes at once.
    - types without sets (promotion, channel, contractPrice, marginFloor,
-     commitment, renewalUplift, field): send `Status__c: "Draft"` (Margin Floors
+     commitment, renewalUplift, field, lineAction): send `Status__c: "Draft"` (Margin Floors
      have only Active/Inactive: use Inactive).
 
 ## Check before saving
