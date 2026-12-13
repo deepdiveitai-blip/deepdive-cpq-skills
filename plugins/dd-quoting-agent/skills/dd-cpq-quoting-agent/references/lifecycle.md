@@ -36,7 +36,8 @@ timing?, swaps?, opportunityId?})`:
    - `swaps: [{fromAssetId, toProductId, toRatePlanId?, priceBasis?, qty?}]`:
      the old line goes to 0, and the new one replaces it as a linked Swap
      pair (upgrade or downgrade). `priceBasis: "CarryDiscount"` keeps the old
-     line's % off list (over 15% needs approval). A downgrade needs approval.
+     line's % off list (above the Replace lifecycle rule's carry limit needs approval;
+     DD CPQ ships 15%). A downgrade needs approval when that rule says so.
    - The quote opens with what the customer has today, every line tied to
      what they own.
 4. Change the **future** position: `dd_cpq_update_line({quantity: 120})` means
