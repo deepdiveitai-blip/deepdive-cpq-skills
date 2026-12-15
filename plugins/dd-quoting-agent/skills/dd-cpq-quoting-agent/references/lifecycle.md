@@ -181,7 +181,7 @@ quoteId, lines})`. The first billing start is final; a line already
 
 ## Restructure: merge, split, transfer, rewrite
 
-Needs the DD CPQ Engine Admin permission ("Administer Pricing"). A rep gets
+Needs the "Approve Deals" permission (or "Administer Pricing"). A rep gets
 403: hand it to the deal desk with the plan.
 
 1. `dd_cpq_restructure_preview({preset: Merge|Split|Transfer|Rewrite,
@@ -193,7 +193,8 @@ contractIds, …})`: writes nothing. It shows every move, credits, charges,
    any approval is granted.
 3. Accept with `dd_cpq_accept_amendment`. Undo with
    `dd_cpq_restructure_reverse({quoteId, dryRun: true})` first. It is refused
-   once anything later touched those lines.
+   once anything later touched those lines, and an undo cannot itself be
+   undone. The lines it reopens get back their term end and price.
 
 ## Example
 

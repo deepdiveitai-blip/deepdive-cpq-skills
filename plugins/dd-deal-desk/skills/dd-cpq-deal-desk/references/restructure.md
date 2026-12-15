@@ -3,7 +3,7 @@
 Contracts that have to be redone: two merged into one, a contract moved to
 the parent company after an acquisition, part of a contract split off, or a
 contract cancelled and replaced by new paper on new terms. Needs the
-"Administer Pricing" permission (the Deal Desk connector has the tools; a
+"Approve Deals" permission (or "Administer Pricing") (the Deal Desk connector has the tools; a
 rep's connector answers 403 and the rep agent hands the job here).
 
 ## 1. Ground
@@ -63,4 +63,4 @@ restructure quote. When the preview said approval is needed, offer
 Accept only after approval and the customer's signature, with
 `dd_cpq_accept_amendment` (two yeses). Undo: `dd_cpq_restructure_reverse`
 with `dryRun: true` first; it is refused once anything later touched those
-lines.
+lines, and an undo cannot itself be undone.
