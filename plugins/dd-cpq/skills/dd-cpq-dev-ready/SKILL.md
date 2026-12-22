@@ -5,7 +5,7 @@ description: >-
   in status "DEV Ready", lists them, then builds the ones Venkat picks, one
   at a time: reads the story, moves it to In Progress, branches off
   feat/ddcpq-api-parity, builds LWC + REST + MCP within governor limits and
-  AppExchange security, tests, deploys to the dev org (cpq-dev4), commits, pushes, opens a
+  AppExchange security, tests, deploys to the dev org (cpq-dev5), commits, pushes, opens a
   PR, comments the evidence on the issue and moves it to In Review. Never
   merges, never closes an issue, never deploys anywhere but the dev org.
 
@@ -26,14 +26,14 @@ Claude Code, and works the issues he names.
 
 ## Fixed facts
 
-|             |                                                                                                                                                                                              |
-| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Jira site   | `deepdiveitsolutions.atlassian.net`, cloudId `f6a84dff-7c5f-4a00-8cf5-14db37af6fec`                                                                                                          |
-| Project     | `DDCPQ`                                                                                                                                                                                      |
-| Transitions | To Do `11` · In Progress `21` · In Review `31` · Done `41` · DEV Ready `42`                                                                                                                  |
-| Repo        | `deepdive-cpq-engine` only (CLAUDE.md rule 11)                                                                                                                                               |
-| Base branch | `feat/ddcpq-api-parity`. PRs go there, never to `main`                                                                                                                                       |
-| Org         | the dev org, currently `cpq-dev4` (since 2026-11-30; `cpq-dev3` expires 2026-12-01) — check the workspace memory/CLAUDE.md for the current alias — and only after its namespace reads `DDCPQ` |
+|             |                                                                                                                                                                                               |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Jira site   | `deepdiveitsolutions.atlassian.net`, cloudId `f6a84dff-7c5f-4a00-8cf5-14db37af6fec`                                                                                                           |
+| Project     | `DDCPQ`                                                                                                                                                                                       |
+| Transitions | To Do `11` · In Progress `21` · In Review `31` · Done `41` · DEV Ready `42`                                                                                                                   |
+| Repo        | `deepdive-cpq-engine` only (CLAUDE.md rule 11)                                                                                                                                                |
+| Base branch | `feat/ddcpq-api-parity`. PRs go there, never to `main`                                                                                                                                        |
+| Org         | the dev org, currently `cpq-dev5` (since 2026-12-16; `cpq-dev4` expires 2026-12-23) — check the workspace memory/CLAUDE.md for the current alias — and only after its namespace reads `DDCPQ` |
 
 If a Jira call answers "The app is not installed on this instance", the
 connector has lost access. Stop and ask Venkat to re-authorise the Atlassian
